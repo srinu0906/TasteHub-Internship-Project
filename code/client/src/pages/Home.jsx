@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 import Header from '../components/Header';
-import Chatbot from "./Chatbot";
+import Chatbot from "../components/ChatBot";
 import Footer from '../components/Footer';
 import '../styles/Home.css';
 
