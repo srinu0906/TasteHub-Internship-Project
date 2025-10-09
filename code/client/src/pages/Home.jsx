@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 import Header from '../components/Header';
+import Chatbot from "./Chatbot";
 import Footer from '../components/Footer';
 import '../styles/Home.css';
 
@@ -107,6 +108,7 @@ const Home = () => {
         </div>
 
       </div>
+      <Chatbot />
       <Footer />
     </>
   );

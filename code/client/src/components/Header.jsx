@@ -72,9 +72,9 @@ const Header = () => {
   return (
     <header className="header">
       <div className="logo" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
-        <img src="/sb-foods.png" alt="SBfoods" />
+        <img src="/taste-hub.png" alt="SBfoods" />
         <span>
-          SB<span className="red">foods</span>
+          <span className="red">TasteHub</span>
         </span>
       </div>
 
