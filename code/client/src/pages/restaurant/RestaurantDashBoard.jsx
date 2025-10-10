@@ -144,8 +144,8 @@ const RestaurantDashboard = () => {
       {/* Header */}
       <div className="dashboard-header">
         <div className="logo" onClick={() => navigate('/restaurant/dashboard')}>
-          <img src="/sb-foods.png" alt="logo" />
-          <span>SB<span className="red">foods</span></span>
+          <img src="/taste-hub.png" alt="logo" />
+          <span><span className="red">TasteHub</span></span>
         </div>
         <div className="header-right">
           <span>{restaurant.restaurantName}</span>
