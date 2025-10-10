@@ -4,8 +4,8 @@ import '../styles/Footer.css';
 const Footer = () => {
   return (
     <footer className="footer">
-      <p>@SBfoods - Live it up!!</p>
-      <p>©SBfoods.com - All rights reserved</p>
+      <p>@TasteHub - Live it up!!</p>
+      <p>©TasteHub - All rights reserved</p>
     </footer>
   );
 };
