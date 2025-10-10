@@ -33,7 +33,7 @@ const RestaurantRegister = () => {
 
   return (
     <div className="auth-container">
-      <h2>SBfoods Restaurant Register</h2>
+      <h2>TasteHub Restaurant Register</h2>
       <form onSubmit={handleSubmit}>
         <input name="userName" placeholder="Username" onChange={handleChange} required />
         <input name="email" placeholder="Email" type="email" onChange={handleChange} required />

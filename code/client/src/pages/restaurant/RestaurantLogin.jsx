@@ -29,7 +29,7 @@ const RestaurantLogin = () => {
 
   return (
     <div className="auth-container">
-      <h2>SBfoods Restaurant Login</h2>
+      <h2>TasteHub Restaurant Login</h2>
       <form onSubmit={handleSubmit}>
         <input name="email" type="email" placeholder="Email" onChange={handleChange} required />
         <input name="password" type="password" placeholder="Password" onChange={handleChange} required />
