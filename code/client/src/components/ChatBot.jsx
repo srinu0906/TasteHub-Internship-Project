@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "../styles/ChatBot.css"; // optional CSS file for styling
+import "../styles/Chatbot.css"; // optional CSS file for styling
 
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
