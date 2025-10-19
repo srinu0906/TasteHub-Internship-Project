@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "TasteHubApp",
-    "slug": "TasteHubApp",
+    "name": "client-app",
+    "slug": "client-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/taste-hub.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/taste-hub.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
