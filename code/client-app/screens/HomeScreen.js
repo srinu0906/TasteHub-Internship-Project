@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
 import { BASE_URL } from '../config/config';
+import ChatBotNative from '../components/ChatBotNative';
 
 const categories = [
   {
@@ -39,6 +40,7 @@ const categories = [
 const HomeScreen = ({ navigation }) => {
   const [popularRestaurants, setPopularRestaurants] = useState([]);
   const [restaurants, setRestaurants] = useState([]);
+  const [isChatOpen, setIsChatOpen] = useState(false);
   const { user } = useContext(AuthContext);
 
   useEffect(() => {
@@ -103,6 +105,12 @@ const HomeScreen = ({ navigation }) => {
           />
           <Text style={styles.headerTitle}>TasteHub</Text>
           {/* <Text style={styles.headerSubtitle}>Order on the Go</Text> */}
+          <TouchableOpacity
+            onPress={() => setIsChatOpen((v) => !v)}
+            style={{ marginLeft: 'auto', backgroundColor: '#e63946', width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }}
+          >
+            <Text style={{ color: '#fff', fontSize: 18 }}>💬</Text>
+          </TouchableOpacity>
         </View>
 
         <ScrollView style={styles.scrollView} contentContainerStyle={{ paddingTop: 70 }} showsVerticalScrollIndicator={false}>
@@ -148,6 +156,7 @@ const HomeScreen = ({ navigation }) => {
         </View>
         
       </ScrollView>
+      <ChatBotNative isOpen={isChatOpen} onClose={() => setIsChatOpen(false)} />
     </SafeAreaView>
   );
 };
