@@ -2,11 +2,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-
+import { useAuth } from "../context/AuthContext";
 import Header from '../components/Header';
 import Chatbot from "../components/ChatBot";
 import Footer from '../components/Footer';
 import '../styles/Home.css';
+import { BASE_URL } from '../config/config';
 
 const categories = [
   { name: 'Breakfast', image: 'https://www.shutterstock.com/image-photo/south-indian-breakfast-vegetable-idly-260nw-283294874.jpg' },
@@ -15,16 +16,16 @@ const categories = [
   { name: 'Veg', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlSJrMlNj7HvyrNNJG6U82ady6rciMYqQtTw&s' },
   { name: 'Non-Veg', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiJKsEFGitxlp_2tMePrpOeOfisp1v9qeQ39Iu2epk-Cp4Csg_RImlPesjTR2vU7pEtLc&usqp=CAU' },
 ];
-
 const Home = () => {
   const navigate = useNavigate();
   const [popularRestaurants, setPopularRestaurants] = useState([]);
   const [restaurants, setRestaurants] = useState([]);
+  const { user } = useAuth(); // ✅ Get logged-in user
 
   useEffect(() => {
     const fetchPromoted = async () => {
       try {
-        const res = await axios.get('https://orderonthego-mern-stack-internship.onrender.com/api/restaurants/promoted');
+        const res = await axios.get(`${BASE_URL}/restaurants/promoted`);
         setPopularRestaurants(res.data);
       } catch (err) {
         console.error('Error fetching promoted restaurants:', err);
@@ -37,7 +38,7 @@ const Home = () => {
   useEffect(() => {
     const fetchRestaurants = async () => {
       try {
-        const res = await axios.get('https://orderonthego-mern-stack-internship.onrender.com/api/restaurants/all');
+        const res = await axios.get(`${BASE_URL}/restaurants/all`);
         setRestaurants(res.data);
       } catch (err) {
         console.error('Error fetching restaurants:', err);
@@ -53,6 +54,7 @@ const Home = () => {
       <br /><br />
       <div className="home-container">
         {/* Categories */}
+        {user && <h1 className='greeting'>Hello, {user?.userName} 👋</h1>}
         <h2>Popular Categories</h2> <br />
         <div className="categories">
           {categories.map((cat, index) => (

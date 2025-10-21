@@ -5,6 +5,7 @@ import axios from 'axios';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import '../styles/ProductList.css';
+import { BASE_URL } from '../config/config';
 
 const ProductList = () => {
   const [products, setProducts] = useState([]);
@@ -24,7 +25,7 @@ const ProductList = () => {
         if (category) query.push(`category=${category}`);
         const queryString = query.join('&');
 
-        const res = await axios.get(`https://orderonthego-mern-stack-internship.onrender.com/api/products/fetch?${queryString}`);
+        const res = await axios.get(`${BASE_URL}/products/fetch?${queryString}`);
         setProducts(res.data);
       } catch (err) {
         console.error('Error fetching products:', err);

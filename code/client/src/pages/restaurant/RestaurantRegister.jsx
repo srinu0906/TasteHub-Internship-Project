@@ -2,6 +2,7 @@ import { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import '../../styles/RestaurantAuth.css';
+import { BASE_URL } from '../../config/config';
 
 const RestaurantRegister = () => {
   const [form, setForm] = useState({
@@ -22,7 +23,7 @@ const RestaurantRegister = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('https://orderonthego-mern-stack-internship.onrender.com/api/auth/restaurant/register', form);
+      await axios.post(`${BASE_URL}/auth/restaurant/register`, form);
       alert('Registration successful!');
       navigate('/restaurant/login');
     } catch (err) {

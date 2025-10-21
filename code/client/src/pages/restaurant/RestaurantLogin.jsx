@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import '../../styles/RestaurantAuth.css';
 import { useRestaurantAuth } from '../../context/RestaurantAuthContext';
+import { BASE_URL } from '../../config/config';
 
 const RestaurantLogin = () => {
   const [form, setForm] = useState({ email: '', password: '' });
@@ -16,7 +17,7 @@ const RestaurantLogin = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('https://orderonthego-mern-stack-internship.onrender.com/api/auth/restaurant/login', form);
+      const res = await axios.post(`${BASE_URL}/auth/restaurant/login`, form);
       const restaurantData = res.data[0]; // Assuming server returns [restaurantObj]
       login(restaurantData);
       

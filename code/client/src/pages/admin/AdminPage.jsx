@@ -3,6 +3,7 @@ import { useState,useEffect } from 'react';
 import { useAdminAuth } from '../../context/AdminAuthContext';
 import '../../styles/Admin.css';
 import axios from 'axios';
+import { BASE_URL } from '../../config/config';
 
 const AdminPage = () => {
   const { isAdmin, login, logout } = useAdminAuth();
@@ -14,15 +15,15 @@ const AdminPage = () => {
  const fetchOverview = async () => {
   try {
     // Fetch user and restaurant counts
-    const overviewRes = await axios.get('https://orderonthego-mern-stack-internship.onrender.com/api/admin/dashboardOverview');
+    const overviewRes = await axios.get(`${BASE_URL}/admin/dashboardOverview`);
     setUsersCount(overviewRes.data.totalUsers);
     setRestaurantCount(overviewRes.data.totalRestaurants);
 
     // Fetch all restaurants
-    const allRes = await axios.get('https://orderonthego-mern-stack-internship.onrender.com/api/restaurants/all');
+    const allRes = await axios.get(`${BASE_URL}/restaurants/all`);
 
     // Fetch promoted restaurants
-    const promotedRes = await axios.get('https://orderonthego-mern-stack-internship.onrender.com/api/restaurants/promoted');
+    const promotedRes = await axios.get(`${BASE_URL}/restaurants/promoted`);
     const promotedIds = promotedRes.data.map(r => r._id);
 
     // Mark promoted status
@@ -40,7 +41,7 @@ const AdminPage = () => {
 
   const promoteRestaurant = async (restaurantId) => {
   try {
-    await axios.post(`https://orderonthego-mern-stack-internship.onrender.com/api/admin/promoteRestaurant/${restaurantId}`);
+    await axios.post(`${BASE_URL}/admin/promoteRestaurant/${restaurantId}`);
     fetchOverview(); // refresh list
   } catch (err) {
     console.error('Failed to promote:', err);

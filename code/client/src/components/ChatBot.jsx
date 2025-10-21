@@ -6,19 +6,19 @@ import ReactMarkdown from "react-markdown";
 
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { user } = useAuth(); // ✅ Get logged-in user
   const [messages, setMessages] = useState([
     {
       from: "bot",
-      text: "Hey 👋 I'm TasteBot! Ask me for categories like 'biriyani', 'meals', 'veg', or about restaurants. I can even add/remove items from your cart 🍽️",
+      text: "Hey "+user?.userName+"👋 I'm TasteBot! Ask me for categories like 'biriyani', 'meals', 'veg', or about restaurants. I can even add/remove items from your cart 🍽️",
     },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const { user } = useAuth(); // ✅ Get logged-in user
-  const userId = user?._id || "12345"; // fallback if not logged in
+ 
+  const userId = user?._id;
 
-  // ✅ Your n8n webhook URL (production)
   const N8N_URL = "https://srinu2407.app.n8n.cloud/webhook/tastebot";
 
   const handleSend = async () => {
@@ -29,14 +29,11 @@ const ChatBot = () => {
 
     try {
       setLoading(true);
-
-      // Send message + user info to n8n AI workflow
       const res = await axios.post(N8N_URL, {
-        userId:userId,
+        userId,
         message: input,
       });
 
-      console.log("TasteBot Response:", res);
       const botReply =
         res.data?.data ||
         res.data?.response ||
@@ -53,6 +50,9 @@ const ChatBot = () => {
       setLoading(false);
     }
   };
+
+  // ✅ Show nothing if user not logged in
+  if (!user) return null;
 
   return (
     <>

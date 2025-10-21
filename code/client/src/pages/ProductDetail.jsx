@@ -6,6 +6,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { useAuth } from '../context/AuthContext';
 import '../styles/ProductDetail.css';
+import { BASE_URL } from '../config/config';
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -17,7 +18,7 @@ const ProductDetail = () => {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const res = await axios.get(`https://orderonthego-mern-stack-internship.onrender.com/api/products/fetch?id=${id}`);
+        const res = await axios.get(`${BASE_URL}/products/fetch?id=${id}`);
         setProduct(res.data[0]); // Assuming single match
       } catch (err) {
         console.error('Failed to fetch product', err);
@@ -34,7 +35,7 @@ const ProductDetail = () => {
         return;
     }
 
-      await axios.post('https://orderonthego-mern-stack-internship.onrender.com/api/cart/addItem', {
+      await axios.post(`${BASE_URL}/cart/addItem`, {
         userId: user._id,
         productId,
         quantity
@@ -71,7 +72,7 @@ const handleOrderNow = async () => {
         
       };
 
-      const res = await axios.post('https://orderonthego-mern-stack-internship.onrender.com/api/orders/place', orderPayload);
+      const res = await axios.post(`${BASE_URL}/orders/place`, orderPayload);
       alert('Order placed successfully!');
     }, (error) => {
       console.error('Failed to get location:', error);

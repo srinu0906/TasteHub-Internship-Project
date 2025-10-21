@@ -3,6 +3,7 @@ import '../styles/Header.css';
 import { useAuth } from '../context/AuthContext';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import { BASE_URL } from '../config/config';
 
 const Header = () => {
   const navigate = useNavigate();
@@ -17,8 +18,8 @@ const Header = () => {
     const fetchData = async () => {
       try {
         const [productsRes, restaurantsRes] = await Promise.all([
-          axios.get('https://orderonthego-mern-stack-internship.onrender.com/api/products/fetch'),
-          axios.get('https://orderonthego-mern-stack-internship.onrender.com/api/restaurants/all'),
+          axios.get(`${BASE_URL}/products/fetch`),
+          axios.get(`${BASE_URL}/restaurants/all`),
         ]);
 
         const products = productsRes.data.map(p => ({

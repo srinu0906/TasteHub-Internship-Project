@@ -5,6 +5,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { useAuth } from '../context/AuthContext';
 import '../styles/Cart.css';
+import { BASE_URL } from '../config/config';
 
 const Cart = () => {
   const { user } = useAuth();
@@ -13,7 +14,7 @@ const Cart = () => {
 
   const fetchCart = async () => {
     try {
-      const res = await axios.get(`https://orderonthego-mern-stack-internship.onrender.com/api/cart/getItems?userId=${user._id}`);
+      const res = await axios.get(`${BASE_URL}/cart/getItems?userId=${user._id}`);
 
       // console.log(user._id);
       setCart(res.data);
@@ -21,7 +22,7 @@ const Cart = () => {
       // Fetch product details
       const productData = {};
       for (const item of res.data.items) {
-        const productRes = await axios.get(`https://orderonthego-mern-stack-internship.onrender.com/api/products/fetch?id=${item.productId}`);
+        const productRes = await axios.get(`${BASE_URL}/products/fetch?id=${item.productId}`);
         if (productRes.data.length > 0) {
           productData[item.productId] = productRes.data[0];
         }
@@ -40,7 +41,7 @@ const Cart = () => {
 
   const handleRemove = async (productId) => {
     try {
-      await axios.post('https://orderonthego-mern-stack-internship.onrender.com/api/cart/deleteItem', {
+      await axios.post(`${BASE_URL}/cart/deleteItem`, {
         userId: user._id,
         productId
       });
@@ -73,12 +74,12 @@ const handlePlaceOrder = async () => {
 
     try {
       // Step 1: Place the order
-      await axios.post('https://orderonthego-mern-stack-internship.onrender.com/api/orders/place', orderData);
+      await axios.post(`${BASE_URL}/orders/place`, orderData);
       alert("Order placed successfully!");
 
       // Step 2: Delete each item from the cart
       for (const item of cart.items) {
-        await axios.post('https://orderonthego-mern-stack-internship.onrender.com/api/cart/deleteItem', {
+        await axios.post(`${BASE_URL}/cart/deleteItem`, {
           userId: user._id,
           productId: item.productId
         });

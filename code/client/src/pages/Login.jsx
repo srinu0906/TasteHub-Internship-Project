@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import '../styles/Auth.css'; // red theme styles
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { BASE_URL } from '../config/config';
 
 const Login = () => {
   const { login } = useAuth();
@@ -15,7 +16,7 @@ const Login = () => {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('https://orderonthego-mern-stack-internship.onrender.com/api/auth/user/login', { email, password });
+      const res = await axios.post(`${BASE_URL}/auth/user/login`, { email, password });
       login(res.data.user); // Store user info in context
       navigate('/');
     } catch (err) {
