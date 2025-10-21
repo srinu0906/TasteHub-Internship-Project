@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "client-app",
-    "slug": "client-app",
+    "name": "TasteHub",
+    "slug": "TasteHub",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/taste-hub.png",
@@ -17,14 +17,14 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/taste-hub.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.srinu_24.clientapp"
+      "package": "com.srinu_24.TasteHub"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/taste-hub.png"
     },
     "extra": {
       "eas": {

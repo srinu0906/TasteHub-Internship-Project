@@ -12,6 +12,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
+import { BASE_URL } from '../config/config';
 
 const ProductDetailScreen = ({ route, navigation }) => {
   const { productId } = route.params;
@@ -24,7 +25,7 @@ const ProductDetailScreen = ({ route, navigation }) => {
     const fetchProduct = async () => {
       try {
         setLoading(true);
-        const res = await axios.get(`https://orderonthego-mern-stack-internship.onrender.com/api/products/fetch?id=${productId}`);
+        const res = await axios.get(`${BASE_URL}/products/fetch?id=${productId}`);
         setProduct(res.data[0]);
       } catch (err) {
         console.error('Failed to fetch product', err);
@@ -45,7 +46,7 @@ const ProductDetailScreen = ({ route, navigation }) => {
         return;
       }
 
-      await axios.post('https://orderonthego-mern-stack-internship.onrender.com/api/cart/addItem', {
+      await axios.post(`${BASE_URL}/cart/addItem`, {
         userId: user._id,
         productId: product._id,
         quantity
@@ -83,7 +84,7 @@ const ProductDetailScreen = ({ route, navigation }) => {
         createdAt
       };
 
-      const res = await axios.post('https://orderonthego-mern-stack-internship.onrender.com/api/orders/place', orderPayload);
+      const res = await axios.post(`${BASE_URL}/orders/place`, orderPayload);
       Alert.alert('Success', 'Order placed successfully!');
     } catch (err) {
       console.error('Order failed:', err);
@@ -399,4 +400,5 @@ const styles = StyleSheet.create({
 });
 
 export default ProductDetailScreen;
+
 

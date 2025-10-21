@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import axios from 'axios';
+import { BASE_URL } from '../config/config';
 
 const ProductListScreen = ({ route, navigation }) => {
   const [products, setProducts] = useState([]);
@@ -26,7 +27,7 @@ const ProductListScreen = ({ route, navigation }) => {
         if (category) query.push(`category=${category}`);
         const queryString = query.join('&');
 
-        const res = await axios.get(`https://orderonthego-mern-stack-internship.onrender.com/api/products/fetch?${queryString}`);
+        const res = await axios.get(`${BASE_URL}/products/fetch?${queryString}`);
         setProducts(res.data);
       } catch (err) {
         console.error('Error fetching products:', err);

@@ -12,6 +12,7 @@ import {
 import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { BASE_URL } from '../config/config';
 
 const OrdersScreen = () => {
   const { user } = useContext(AuthContext);
@@ -25,7 +26,7 @@ const OrdersScreen = () => {
     if (productCache[productId]) return productCache[productId];
     try {
       const res = await axios.get(
-        `https://orderonthego-mern-stack-internship.onrender.com/api/products/fetch?id=${productId}`
+        `${BASE_URL}/products/fetch?id=${productId}`
       );
       if (Array.isArray(res.data) && res.data.length > 0) {
         const product = res.data[0];
@@ -43,7 +44,7 @@ const OrdersScreen = () => {
     try {
       setLoading(true);
       const res = await axios.get(
-        `https://orderonthego-mern-stack-internship.onrender.com/api/orders/history?userId=${user._id}`
+        `${BASE_URL}/orders/history?userId=${user._id}`
       );
       const allOrders = Array.isArray(res.data) ? res.data : [];
 
@@ -82,7 +83,7 @@ const OrdersScreen = () => {
   const handleCancelOrder = async (orderId) => {
     try {
       await axios.post(
-        `https://orderonthego-mern-stack-internship.onrender.com/api/orders/delete?orderId=${orderId}`
+        `${BASE_URL}/orders/delete?orderId=${orderId}`
       );
       Alert.alert('Success', 'Order cancelled.');
       fetchOrders();
@@ -100,7 +101,7 @@ const OrdersScreen = () => {
   //   }
   //   try {
   //     await axios.post(
-  //       `https://orderonthego-mern-stack-internship.onrender.com/api/restaurants/rating?restaurantId=${restaurantId}&rating=${rating}`
+  //       `${BASE_URL}/restaurants/rating?restaurantId=${restaurantId}&rating=${rating}`
   //     );
   //     Alert.alert('Success', 'Rating submitted successfully!');
   //   } catch (err) {

@@ -4,6 +4,7 @@ import axios from "axios";
 import { AuthContext } from '../context/AuthContext';
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback } from "react";
+import { BASE_URL } from '../config/config';
 
 
 const CartScreen = () => {
@@ -14,7 +15,7 @@ const CartScreen = () => {
   const fetchCart = async () => {
     try {
       const res = await axios.get(
-        `https://orderonthego-mern-stack-internship.onrender.com/api/cart/getItems?userId=${user._id}`
+        `${BASE_URL}/cart/getItems?userId=${user._id}`
       );
 
       setCart(res.data);
@@ -22,7 +23,7 @@ const CartScreen = () => {
       const productData = {};
       for (const item of res.data.items) {
         const productRes = await axios.get(
-          `https://orderonthego-mern-stack-internship.onrender.com/api/products/fetch?id=${item.productId}`
+          `${BASE_URL}/products/fetch?id=${item.productId}`
         );
         if (productRes.data.length > 0) {
           productData[item.productId] = productRes.data[0];
@@ -45,7 +46,7 @@ useFocusEffect(
   const handleRemove = async (productId) => {
     try {
       await axios.post(
-        "https://orderonthego-mern-stack-internship.onrender.com/api/cart/deleteItem",
+        `${BASE_URL}/cart/deleteItem`,
         { userId: user._id, productId }
       );
       fetchCart();
@@ -78,7 +79,7 @@ useFocusEffect(
       };
 
       await axios.post(
-        "https://orderonthego-mern-stack-internship.onrender.com/api/orders/place",
+        `${BASE_URL}/orders/place`,
         orderData
       );
       Alert.alert("Success", "Order placed successfully!");
@@ -87,7 +88,7 @@ useFocusEffect(
         for (const item of cart.items) {
           try {
             await axios.post(
-              "https://orderonthego-mern-stack-internship.onrender.com/api/cart/deleteItem",
+              `${BASE_URL}/cart/deleteItem`,
               { userId: user._id, productId: item.productId }
             );
           } catch (e) {

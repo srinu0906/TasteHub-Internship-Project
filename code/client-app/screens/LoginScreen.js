@@ -12,6 +12,7 @@ import {
 import { SafeAreaView as RNSafeAreaView } from 'react-native-safe-area-context';
 import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
+import { BASE_URL } from '../config/config';
 
 const LoginScreen = ({ navigation }) => {
   const { setUser } = useContext(AuthContext);
@@ -28,7 +29,7 @@ const LoginScreen = ({ navigation }) => {
     try {
       setLoading(true);
       const res = await axios.post(
-        'https://orderonthego-mern-stack-internship.onrender.com/api/auth/user/login',
+        `${BASE_URL}/auth/user/login`,
         { email, password }
       );
       setUser(res.data.user);

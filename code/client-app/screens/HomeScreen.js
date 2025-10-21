@@ -11,6 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
+import { BASE_URL } from '../config/config';
 
 const categories = [
   {
@@ -43,7 +44,7 @@ const HomeScreen = ({ navigation }) => {
   useEffect(() => {
     const fetchPromoted = async () => {
       try {
-        const res = await axios.get('https://orderonthego-mern-stack-internship.onrender.com/api/restaurants/promoted');
+        const res = await axios.get(`${BASE_URL}/restaurants/promoted`);
         setPopularRestaurants(res.data);
       } catch (err) {
         console.error('Error fetching promoted restaurants:', err);
@@ -56,7 +57,7 @@ const HomeScreen = ({ navigation }) => {
   useEffect(() => {
     const fetchRestaurants = async () => {
       try {
-        const res = await axios.get('https://orderonthego-mern-stack-internship.onrender.com/api/restaurants/all');
+        const res = await axios.get(`${BASE_URL}/restaurants/all`);
         setRestaurants(res.data);
       } catch (err) {
         console.error('Error fetching restaurants:', err);
@@ -287,3 +288,4 @@ const styles = StyleSheet.create({
 });
 
 export default HomeScreen;
+
