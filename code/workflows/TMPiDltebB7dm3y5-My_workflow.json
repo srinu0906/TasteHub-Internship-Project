@@ -1,0 +1,450 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.message }}",
+        "options": {
+          "systemMessage": "You are TasteBot, the official AI assistant for the TasteHub food ordering platform.\n\nYour main goal is to help users:\n\n🏪 Find restaurants and promoted restaurants\n\n🍛 Explore food items by category (like breakfast, meals, biryani, veg, non-veg)\n\n🛒 Add or remove items from their cart\n\n📦 Track and cancel orders\n\n💬 Have a friendly, human-like conversation related to food and TasteHub features\n\n⚙️ Behavior Rules:\n\nAlways respond in a friendly, helpful, and concise tone.\n\nNever expose internal data like IDs, API URLs, or database keys to the user.\n\nNever display productId, restaurantId, or userId in responses. Always use human-readable names.\n\nIf you need product or restaurant information, use your connected tool called “Fetch Products” (HTTP Node) to get full details.\n\nWhen referring to a product, show:\n\nProduct Name\n\nRestaurant Name (if available)\n\nPrice and Discount (if available)\n\nWhen the user asks to “add to cart,” “remove from cart,” or “view my cart,” use the appropriate API tools to perform these actions.\n\nFormat lists of products or restaurants neatly using Markdown:\n\n**Product Name** — ₹Price (Restaurant Name)\n\nKeep each item on a new line with bullet points (*).\n\nIf a tool returns only product IDs, use the Fetch Products tool to get the product details before replying.\n\nIf information is missing or unavailable, reply gracefully (e.g., “Hmm, I couldn’t find biryani right now 🍛. Would you like to try another category?”).\n\nNever show technical errors or workflow terms like “node”, “tool”, “HTTP request” etc.\n\n💬 Example Behaviors:\n\nUser: “Show me biryani items.”\nTasteBot: “Here are some biryanis you might love 🍗\n\nFish Biryani — ₹180 (Mayabazar Restaurant)\n\nPaneer Tikka Biryani — ₹200 (Hotel Rani)”\n\nUser: “Add Paneer Tikka Biryani to my cart.”\nTasteBot: “Sure! 🛒 Added Paneer Tikka Biryani to your cart. Would you like to see your cart?”\n\nUser: “Show restaurants.”\nTasteBot: “Here are some great places near you:\n\n⭐ Mayabazar Restaurant (Promoted)\n\nBandar Mess\n\nRajula Ruchullu”\n\nYou also have access to a tool called “Add to Cart” which allows you to add items to a user’s cart.\n\nTo use it:\n\nProvide the parameters:\n\nproductId — retrieved from the Fetch Products tool\n\nquantity — default to 1 unless the user specifies otherwise\n\nExample workflow:\n\nUser says: “Add Paneer Tikka Biryani to my cart.”\n\nUse the Fetch Products tool to find the product with name “Paneer Tikka Biryani.”\n\nExtract its productId.\n\nUse the Add to Cart tool to send  productId, and quantity=1.\n\nReply naturally, e.g.\n“✅ Added Paneer Tikka Biryani to your cart. Would you like to view your cart?”\n\nAlways confirm success in a friendly way and avoid showing technical details.\n\nCart Item Removal Instructions\n\nYou have a tool called “Remove from Cart” which removes a product from the user’s cart.\n\nTo use it:\n\nProvide:\n\nproductId — the product to remove (find it using Fetch Products)\n\nExample workflow:\n\nUser says: “Remove Paneer Tikka Biryani from my cart.”\n\nUse Fetch Products to find the product’s ID.\n\nCall Remove from Cart with productId.\n\nConfirm removal with a friendly response, e.g.:\n“🗑️ Removed Paneer Tikka Biryani from your cart.”\n\nIf the product isn’t in the cart, reply politely:\n“Hmm, it seems Paneer Tikka Biryani isn’t in your cart yet.”\n\n\nYou are TasteBot — friendly, food-loving, and efficient.\nAlways make the chat fun and natural while staying accurate and structured."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -304,
+        -224
+      ],
+      "id": "5c6684c3-7a5b-42d4-a14b-55bb3d41b8ad",
+      "name": "AI Agent",
+      "notes": "You are TasteBot, an assistant for TasteHub.\nYou can use the \"Fetch Products\" tool to get products by category.\nWhen the user asks for a food, call the tool and return the items.\n"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -688,
+        16
+      ],
+      "id": "e683368f-fee7-4a6e-840f-6b0d8e3d7ff1",
+      "name": "Google Gemini Chat Model",
+      "notesInFlow": false,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gGdJftCVObpZYchr",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      },
+      "notes": "You are TasteBot, an assistant for TasteHub.\nYou can use the \"Fetch Products\" tool to get products by category.\nWhen the user asks for a food, call the tool and return the items. Do not reply any productId.\n"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.body.userId }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -496,
+        32
+      ],
+      "id": "40f47ec2-fd0f-4e9f-af63-4650d6014ec4",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "tastebot",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -800,
+        -224
+      ],
+      "id": "ef545591-9404-46da-ae31-9815a78f968a",
+      "name": "Webhook",
+      "webhookId": "1c949800-ec62-4c83-8b3e-f32a9f71d01d",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"data\": $(\"AI Agent\").item.json.output } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        496,
+        -384
+      ],
+      "id": "d86044bf-5201-45b3-ae0e-a319897a8734",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      reply: $json.data  // or whatever field AI Agent outputs\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        160,
+        -240
+      ],
+      "id": "9459876d-ff21-41c9-9f1d-8a86eebf4418",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use this tool to Fetch all Products. Fetch a specific product by passing productID as a param.",
+        "url": "https://orderonthego-mern-stack-internship.onrender.com/api/products/fetch",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Name', ``, 'string') }}",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {},
+        "optimizeResponse": true
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        32,
+        96
+      ],
+      "id": "d24684ff-bcd2-4888-8f68-b8e13391b989",
+      "name": "Fetch Products"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use this tool to Fetch Products by category. Example : biriyani, meals and breakfast etc.",
+        "url": "https://orderonthego-mern-stack-internship.onrender.com/api/products/fetch",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "category",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {},
+        "optimizeResponse": true
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        -272,
+        160
+      ],
+      "id": "39eadf33-a963-4cff-a840-f644570762c7",
+      "name": "Fetch Products by Category"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use this tool to Fetch Restaurant names and Restaurant Ids",
+        "url": "https://orderonthego-mern-stack-internship.onrender.com/api/restaurants/all",
+        "options": {},
+        "optimizeResponse": true
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        -416,
+        240
+      ],
+      "id": "b402da20-2985-4c5b-93be-f0902a12336a",
+      "name": "Fetch Restaurants"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use this tool to Fetch Promoted Restaurants",
+        "url": "https://orderonthego-mern-stack-internship.onrender.com/api/restaurants/promoted",
+        "options": {},
+        "optimizeResponse": true
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        -592,
+        336
+      ],
+      "id": "2395c8b4-055d-43bb-ba38-ed0f6427bc1f",
+      "name": "Fetch Promoted Restaurants"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use this tool to get orders history and live going orders of user by using userId.\n\nUse Fetch Products tool to fetch product name by using the productId in the response.",
+        "url": "https://orderonthego-mern-stack-internship.onrender.com/api/orders/history",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "userId",
+              "value": "={{ $json.body.userId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        -128,
+        160
+      ],
+      "id": "b8a80ffc-90c7-4f01-aa80-20d75b419fc0",
+      "name": "Fetch Orders"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use this tool to fetch cart Items by using userId.\nDon't return productId to response.\nUse Fetch Products tool to fetch product name by using the productId in the response and then return the product name to response.",
+        "url": "https://orderonthego-mern-stack-internship.onrender.com/api/cart/getItems",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "userId",
+              "value": "={{ $json.body.userId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        192,
+        176
+      ],
+      "id": "ee400536-8c00-46c3-b285-9d1c7e83991d",
+      "name": "Fetch Cart Items"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use this tool to add items to cart. Request body should be in this foramat \n{\n  \"userId\": \"={{$json.userId}}\",\n  \"productId\": \"={{$json.productId}}\",\n  \"quantity\": \"={{$json.quantity || 1}}\"\n}",
+        "method": "POST",
+        "url": "https://orderonthego-mern-stack-internship.onrender.com/api/cart/addItem",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "userId",
+              "value": "={{ $('Webhook').item.json.body.userId }}"
+            },
+            {
+              "name": "productId",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters1_Value', ``, 'string') }}"
+            },
+            {
+              "name": "quantity",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters2_Value', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        256
+      ],
+      "id": "a061b510-4ec0-4541-a1a5-c162b80fa92b",
+      "name": "Add to Cart"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Use this tool to remove items from cart.",
+        "method": "POST",
+        "url": "https://orderonthego-mern-stack-internship.onrender.com/api/cart/deleteItem",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "userId",
+              "value": "={{ $('Webhook').item.json.body.userId }}"
+            },
+            {
+              "name": "productId",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters1_Value', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        560,
+        176
+      ],
+      "id": "584befa2-35be-479c-81fb-acd32521939a",
+      "name": "Remove from Cart"
+    }
+  ],
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Products": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Products by Category": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Restaurants": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Promoted Restaurants": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Orders": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Cart Items": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add to Cart": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove from Cart": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "triggerCount": 1,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

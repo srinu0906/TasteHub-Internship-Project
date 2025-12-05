@@ -19,7 +19,7 @@ const ChatBot = () => {
  
   const userId = user?._id;
 
-  const N8N_URL = "https://srinu2407.app.n8n.cloud/webhook/tastebot";
+  const N8N_URL = "https://vakada2004.app.n8n.cloud/webhook/tastebot";
 
   const handleSend = async () => {
     if (!input.trim()) return;
